@@ -1,0 +1,16 @@
+int num = 7;
+
+if(num less 0){
+    write("Negative", 8);
+} else {
+    if(num eq 0){
+        write("Zero", 4);
+    } else {
+        if(num less 10){
+            write("Single Digit", 13);
+        } else {
+            write("Large Positive", 14);
+        }
+    }
+}
+exit(0);

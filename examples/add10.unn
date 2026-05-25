@@ -1,0 +1,14 @@
+int arr[5]; 
+int i = 0;
+while(i less 5){
+    arr[i] = i * 10;
+    i = i + 1;
+}
+int magic = arr[2] + arr[4]; // 20 + 40 = 60
+write("Value 1:", 8);
+write(arr[2], 1);
+write("Value 2:", 8);
+write(arr[4], 1);
+write("Combined Math:", 14);
+write(magic, 1);
+exit(0);

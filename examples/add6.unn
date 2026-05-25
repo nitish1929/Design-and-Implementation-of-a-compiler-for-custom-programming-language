@@ -1,0 +1,6 @@
+int buffer = 0;
+write("Type:", 5);
+read(buffer);
+write("Out:", 4);
+write(buffer, 1);
+exit(0);

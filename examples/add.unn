@@ -1,0 +1,8 @@
+int x=2;
+if(x eq 0){
+    write("yes",4);
+}
+else{
+    write("no",3);
+}
+exit(0);

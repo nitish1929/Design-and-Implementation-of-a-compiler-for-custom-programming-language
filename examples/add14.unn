@@ -1,0 +1,28 @@
+int id = 2;
+int score = 0;
+
+switch (id) {
+    case 1:
+        write("VIP User", 8);
+        score = 100;
+        break;
+    
+    case 2:
+        write("Standard User", 13);
+        score = 50;
+        break;
+        
+    case 3:
+        write("Bonus Points Added", 18);
+        score = score + 10;
+        break;
+
+    default:
+        write("Unknown User", 12);
+        break;
+}
+
+write("Final Score:", 12);
+write(score, 1);
+
+exit(0);

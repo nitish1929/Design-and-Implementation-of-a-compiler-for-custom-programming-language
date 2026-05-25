@@ -1,0 +1,21 @@
+int i = 0;
+while(i less 10){
+    i = i + 1;
+
+    // Skip the number 4
+    if (i eq 4) {
+        write("Skipping 4!", 11);
+        continue;
+    }
+
+    // Stop completely at 7
+    if (i eq 7) {
+        write("Breaking at 7!", 14);
+        break;
+    }
+
+    write(i, 1);
+}
+
+write("Loop Finished.", 14);
+exit(0);

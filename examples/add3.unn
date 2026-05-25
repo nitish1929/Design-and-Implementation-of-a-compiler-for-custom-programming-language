@@ -1,0 +1,5 @@
+int target = 50;
+if(target eq 50){     
+    write(target, 1);   
+}
+exit(0);

@@ -1,0 +1,12 @@
+int target = 50;
+int guess = 75;
+if(guess greater target){
+    write("Too High!", 10);
+} else{
+    if(guess less target){
+        write("Too Low!", 8);
+    } else{
+        write("Spot on!", 8);
+    }
+}
+exit(0);

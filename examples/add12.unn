@@ -1,0 +1,21 @@
+int data[5];
+data[0] = 45;
+data[1] = 12;
+data[2] = 89;
+data[3] = 33;
+data[4] = 7;
+
+int max = data[0];
+int i = 1;
+
+while(i less 5){
+    if(data[i] greater max){
+        max = data[i];
+    }
+    i = i + 1;
+}
+
+write("Max value is:", 13);
+write(max, 1); 
+
+exit(0);

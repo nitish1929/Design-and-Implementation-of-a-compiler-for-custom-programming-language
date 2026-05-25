@@ -12,7 +12,9 @@ int main(int argc, char *argv[]){
     printf("Error: correct syntax: %s <filename.unn> <output_filename>\n", argv[0]);
     exit(1);
   }
-  char *output_filename = malloc(sizeof(char) * 16);
+  
+  // Allocate plenty of space to prevent buffer overflows from long filenames
+  char *output_filename = malloc(sizeof(char) * 256);
   sprintf(output_filename, "%s.asm", argv[2]);
 
   FILE *file;
@@ -26,17 +28,31 @@ int main(int argc, char *argv[]){
 
   Node *test = parser(tokens);
   
-  generate_code(test, "generated.asm");
-  FILE *assembly_file = fopen("generated.asm", "r");
+  // Pass the actual dynamically created output filename instead of a hardcoded string
+  generate_code(test, output_filename);
+  
+  FILE *assembly_file = fopen(output_filename, "r");
   if(!assembly_file){
-    printf("ERRROR");
+    printf("ERROR: Could not open generated assembly file\n");
     exit(1);
   }
-  char *nasm = malloc(sizeof(char) * 64);
-  char *gcc = malloc(sizeof(char) * 64);
-  sprintf(nasm, "nasm -f elf64 generated.asm -o generated.o", argv[2], argv[2]);
-  sprintf(gcc, "gcc generated.o -o %s -lc -no-pie", argv[2], argv[2]);
+  fclose(assembly_file);
+
+  char *nasm = malloc(sizeof(char) * 512);
+  char *gcc = malloc(sizeof(char) * 512);
+  
+  // Fixed: Added correct %s specifiers to parse the arguments into the system strings properly
+  sprintf(nasm, "nasm -f elf64 %s -o %s.o", output_filename, argv[2]);
+  sprintf(gcc, "gcc %s.o -o %s -lc -no-pie", argv[2], argv[2]);
+  
   system(nasm);
   system(gcc);
+  
+  // Clean up allocations
+  free(output_filename);
+  free(nasm);
+  free(gcc);
+  
   printf("FINISHED\n");
+  return 0;
 }

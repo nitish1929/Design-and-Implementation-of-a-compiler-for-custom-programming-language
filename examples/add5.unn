@@ -1,0 +1,17 @@
+int x = 4;
+int y = 12;
+
+if(x less 10){
+    if(y less 10){
+        write("Top Left Quadrant", 17);
+    } else {
+        write("Bottom Left Quadrant", 20);
+    }
+} else {
+    if(y less 10){
+        write("Top Right Quadrant", 18);
+    } else {
+        write("Bottom Right Quadrant", 22);
+    }
+}
+exit(0);

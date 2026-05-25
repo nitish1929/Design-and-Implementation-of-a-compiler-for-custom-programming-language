@@ -1,0 +1,16 @@
+int a = 12;
+int b = 10;
+int bit_and = a & b;
+int bit_or  = a | b;
+int bit_xor = a ^ b;
+
+write("12 AND 10:", 10);
+write(bit_and, 1);
+
+write("12 OR 10:", 9);
+write(bit_or, 1);
+
+write("12 XOR 10:", 10);
+write(bit_xor, 1);
+
+exit(0);

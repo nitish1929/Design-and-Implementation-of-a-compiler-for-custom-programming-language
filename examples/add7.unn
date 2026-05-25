@@ -1,0 +1,13 @@
+int start = 0;
+
+write("Enter a number:", 15);
+read(start);
+write("Counting down:", 14);
+
+while(start greater 0){
+    write(start, 1);
+    start = start - 1;
+}
+
+write("Liftoff!", 8);
+exit(0);

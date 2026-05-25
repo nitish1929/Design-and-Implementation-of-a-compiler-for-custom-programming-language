@@ -1,0 +1,17 @@
+int age = 25;
+int money = 10;
+
+// Age passes, but Money fails
+if(age greater 18 && money greater 50){
+    write("VIP Access Granted", 18);
+} else {
+    write("VIP Access Denied", 18);
+}
+
+// Age passes, Money fails, but OR saves it!
+if(age greater 18 || money greater 50){
+    write("Standard Access", 16);
+} else {
+    write("Go Away", 7);
+}
+exit(0);

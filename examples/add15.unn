@@ -1,0 +1,6 @@
+int arr[3];
+read(arr[0]);
+read(arr[1]);
+int x =arr[0]*arr[1];
+write(x,1);
+

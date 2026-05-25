@@ -1,0 +1,14 @@
+func add(int a, int b) {
+    int result = a + b;
+    return result;
+}
+
+int num1 = 10;
+int num2 = 25;
+
+int total = add(num1, num2) + add(5, 5);
+
+write("Sum of Func Calls:", 18);
+write(total, 1);
+
+exit(0);
